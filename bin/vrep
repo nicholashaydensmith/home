@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Open nvim on a git grep for the arguments (vim-fugitive's :Ggrep).
+exec nvim -c "Ggrep $*"

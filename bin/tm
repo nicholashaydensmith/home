@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Attach to the "main" tmux session, or start it: a shell window and an nvim window.
+if ! tmux has-session -t main 2>/dev/null; then
+  tmux new-session -d -s main -n shell
+  tmux new-window -t main -n vim nvim
+  tmux select-window -t main:vim
+fi
+exec tmux attach-session -t main
