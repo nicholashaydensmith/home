@@ -31,13 +31,20 @@ in
   programs.bash = {
     enable = true;
     historyControl = [ "ignoredups" "erasedups" ];
-    initExtra = "set -o vi";
+    # Prompt: "prism avio $ ", host and folder name, no blank line before it (NixOS's has one).
+    initExtra = ''
+      set -o vi
+      PS1='\h \W \$ '
+    '';
   };
   programs.zsh = {
     enable = true;
     defaultKeymap = "viins";
     history.ignoreDups = true;
-    initContent = "bindkey '^R' history-incremental-search-backward";
+    initContent = ''
+      bindkey '^R' history-incremental-search-backward
+      PROMPT='%m %1~ $ '
+    '';
   };
 
   # --- Git ---
