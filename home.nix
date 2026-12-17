@@ -31,10 +31,11 @@ in
   programs.bash = {
     enable = true;
     historyControl = [ "ignoredups" "erasedups" ];
-    # Prompt: "prism avio $ ", host and folder name, no blank line before it (NixOS's has one).
+    # Prompt: "prism avio $ ", host (magenta), folder name (bold blue), $ (green, red after a
+    # failed command). No blank line before it (NixOS's has one). Colours come from the terminal theme.
     initExtra = ''
       set -o vi
-      PS1='\h \W \$ '
+      PS1='\[\e[35m\]\h\[\e[0m\] \[\e[1;34m\]\W\[\e[0m\] \[\e[$(( $? ? 31 : 32 ))m\]\$\[\e[0m\] '
     '';
   };
   programs.zsh = {
@@ -43,7 +44,7 @@ in
     history.ignoreDups = true;
     initContent = ''
       bindkey '^R' history-incremental-search-backward
-      PROMPT='%m %1~ $ '
+      PROMPT='%F{magenta}%m%f %B%F{blue}%1~%f%b %(?.%F{green}.%F{red})$%f '
     '';
   };
 
